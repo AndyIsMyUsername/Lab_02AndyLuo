@@ -2,6 +2,7 @@
 import java.util.Random;
 import javafx.application.Application;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -12,17 +13,17 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
+//https://github.com/AndyIsMyUsername/Lab_02AndyLuo
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
 /**
- *
+ * 
  * @author 6223602
  */
-public class JavaDemo extends Application {
+public class Lab02_AndyLuo extends Application {
 
      public static void main(String[] args) {
         launch(args);
@@ -45,6 +46,15 @@ public class JavaDemo extends Application {
         root.setBottom(label2);
         BorderPane.setMargin(root, new Insets(10,10,10,10));
         
+        //LEFT
+        Label label3 = new Label();
+        root.setLeft(label3);
+        
+        //RIGHT
+        Label label4 = new Label();
+        root.setLeft(label4);
+        
+        
         //CENTER
         Label lblImage = new Label();
         //random image
@@ -54,15 +64,15 @@ public class JavaDemo extends Application {
         int randomNumber = random.nextInt(max - min +1) + min;
         //String stringRandom = String.valueOf(randomNumber);
         
+      
         Image image = new Image("file:images/" + randomNumber + ".jpg");
         
         lblImage.setGraphic(new ImageView(image));
         VBox vb = new VBox(lblImage);
+        vb.setAlignment(Pos.CENTER);
         root.setCenter(vb);
         
-        stage.setX(80);
-        stage.setY(80);
-
+        
         Scene scene = new Scene(root,250,300);
         stage.setTitle("Java Games");
         stage.setScene(scene);
